@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Simple Weather App</h1>
+        <p class="subtitle">Enter a city name to see the current weather.</p>
+
+        <!--
+            This form sends data to Flask.
+            action="/weather" is the Flask route that will receive the city.
+            method="post" means the data is sent as a form submission.
+        -->
+        <form action="/weather" method="post">
+            <!-- The name="city" attribute is important.
+                 Flask reads this value with request.form.get("city") -->
+            <input type="text" name="city" placeholder="Enter a city, for example London" required>
+            <button type="submit">Search</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if weather %}
+            <div class="result">
+                <h2>{{ weather.city }}, {{ weather.country }}</h2>
+                <p><strong>Temperature:</strong> {{ weather.temperature }} °C</p>
+                <p><strong>Weather condition:</strong> {{ weather.condition }}</p>
+                <p><strong>Humidity:</strong> {{ weather.humidity }}%</p>
+                <p><strong>Wind speed:</strong> {{ weather.wind_speed }} m/s</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
